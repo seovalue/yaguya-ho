@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>야구야-호</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="home">
+    <header class="home-header">
+      <h1 class="logo">⚾ 야구야-호</h1>
+      <p class="tagline">
+        구단을 선택하고 익명으로 대화하세요<br>
+        <span class="ttl-badge">⏱ 메시지는 1시간 후 사라집니다</span>
+      </p>
+    </header>
+    <div class="team-grid" id="teamGrid"></div>
+  </div>
+
+  <script>
+    const TEAMS = [
+      { id: 'samsung', name: '삼성 라이온즈', color: '#074CA1' },
+      { id: 'lg',      name: 'LG 트윈스',     color: '#C30452' },
+      { id: 'kia',     name: 'KIA 타이거즈',  color: '#EA0029' },
+      { id: 'doosan',  name: '두산 베어스',   color: '#1B1B4B' },
+      { id: 'hanwha',  name: '한화 이글스',   color: '#E05A00' },
+      { id: 'ssg',     name: 'SSG 랜더스',    color: '#CE0E2D' },
+      { id: 'nc',      name: 'NC 다이노스',   color: '#315288' },
+      { id: 'lotte',   name: '롯데 자이언츠', color: '#BE1022' },
+      { id: 'kiwoom',  name: '키움 히어로즈', color: '#820024' },
+      { id: 'kt',      name: 'KT 위즈',       color: '#2C2C2C' },
+    ];
+
+    const grid = document.getElementById('teamGrid');
+    TEAMS.forEach(team => {
+      const btn = document.createElement('button');
+      btn.className = 'team-card';
+      btn.style.backgroundColor = team.color;
+      btn.innerHTML = `<span class="team-name">${team.name}</span>`;
+      btn.addEventListener('click', () => {
+        location.href = `chat.html?team=${team.id}`;
+      });
+      grid.appendChild(btn);
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>야구야-호</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="chat-wrap">
+    <header class="chat-header">
+      <div class="chat-header-left">
+        <button class="back-btn" id="backBtn">←</button>
+        <span class="chat-team-name" id="teamName">로딩 중...</span>
+      </div>
+      <span class="chat-ttl">⏱ 1시간 후 사라짐</span>
+    </header>
+
+    <div class="messages" id="messages">
+      <div class="empty-state" id="emptyState">
+        아직 메시지가 없습니다 ⚾<br>첫 번째 응원 메시지를 남겨보세요!
+      </div>
+    </div>
+
+    <div class="chat-input-area">
+      <input
+        class="chat-input"
+        id="msgInput"
+        type="text"
+        placeholder="메시지를 입력하세요..."
+        maxlength="500"
+        autocomplete="off"
+      />
+      <button class="send-btn" id="sendBtn">전송</button>
+    </div>
+  </div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
